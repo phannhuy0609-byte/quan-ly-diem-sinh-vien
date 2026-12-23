@@ -138,18 +138,11 @@ st.subheader("2. THỐNG KÊ KẾT QUẢ")
 
 diem_tb = df["Tong_ket"].mean()
 sv_max = df.loc[df["Tong_ket"].idxmax()]
-sv_min = df.loc[df["Tong_ket"].idxmin()]
+
+diem_min = df["Tong_ket"].min()
+sv_min = df[df["Tong_ket"] == diem_min]
+
 so_sv_dat = (df["Tong_ket"] >= 5).sum()
-
-col1, col2, col3, col4 = st.columns(4)
-
-col1.metric("Điểm trung bình", f"{diem_tb:.2f}")
-col2.metric("Điểm cao nhất", f"{sv_max['Tong_ket']:.2f}")
-col3.metric("Điểm thấp nhất", f"{sv_min['Tong_ket']:.2f}")
-col4.metric("Số sinh viên đạt", f"{so_sv_dat}/10")
-
-st.write("Sinh viên cao nhất:", sv_max["Ho_ten"])
-st.write("Sinh viên thấp nhất:", sv_min["Ho_ten"])
 
 # 8. Chon sinh vien
 st.subheader("3. TRA CỨU ĐIỂM SINH VIÊN")
@@ -201,7 +194,7 @@ with col3:
     padding:22px;border-radius:15px;text-align:center;
     border-bottom:5px solid #db2777;">
         <h4 style="color:#9d174d;">📉 Điểm thấp nhất</h4>
-        <h1 style="color:#831843;">{sv_min['Tong_ket']:.2f}</h1>
+        <h1 style="color:#831843;">{diem_min:.2f}</h1>
     </div>
     """, unsafe_allow_html=True)
 
@@ -216,8 +209,7 @@ with col4:
     """, unsafe_allow_html=True)
 
 st.write("🏅 Sinh viên có điểm cao nhất:", sv_max["Ho_ten"])
-st.write("📌 Sinh viên có điểm thấp nhất:", sv_min["Ho_ten"])
-# 9. Bieu do
+st.write("📌 Sinh viên có điểm thấp nhất:", ", ".join(sv_min["Ho_ten"].tolist()))
 st.subheader("4. BIỂU ĐỒ ĐIỂM TỔNG KẾT")
 
 fig, ax = plt.subplots(figsize=(12, 6))
