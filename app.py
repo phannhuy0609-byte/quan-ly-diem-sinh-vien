@@ -117,5 +117,5 @@ plt.close(fig)
 
 # 10. Thong tin nguoi tao
 st.divider()
-st.caption("Người tạo ứng dụng: THAY BẰNG HỌ TÊN")
-st.caption("MSSV: THAY BẰNG MÃ SỐ SINH VIÊN")
+st.caption("Người tạo ứng dụng:Phan Thị Như Ý")
+st.caption("MSSV: 042308112288")
