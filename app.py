@@ -139,7 +139,50 @@ st.write("Điểm giữa kỳ:", sv["Giua_ky"])
 st.write("Điểm cuối kỳ:", sv["Cuoi_ky"])
 st.write("Điểm tổng kết:", f"{sv['Tong_ket']:.2f}")
 st.write("Xếp loại:", sv["Xep_loai"])
+col1, col2, col3, col4 = st.columns(4)
 
+with col1:
+    st.markdown(f"""
+    <div style="background:linear-gradient(135deg,#dbeafe,#93c5fd);
+    padding:22px;border-radius:15px;text-align:center;
+    border-bottom:5px solid #2563eb;">
+        <h4 style="color:#1e40af;">📊 Điểm trung bình</h4>
+        <h1 style="color:#1e3a8a;">{diem_tb:.2f}</h1>
+    </div>
+    """, unsafe_allow_html=True)
+
+with col2:
+    st.markdown(f"""
+    <div style="background:linear-gradient(135deg,#dcfce7,#86efac);
+    padding:22px;border-radius:15px;text-align:center;
+    border-bottom:5px solid #16a34a;">
+        <h4 style="color:#166534;">🏆 Điểm cao nhất</h4>
+        <h1 style="color:#14532d;">{sv_max['Tong_ket']:.2f}</h1>
+    </div>
+    """, unsafe_allow_html=True)
+
+with col3:
+    st.markdown(f"""
+    <div style="background:linear-gradient(135deg,#fce7f3,#f9a8d4);
+    padding:22px;border-radius:15px;text-align:center;
+    border-bottom:5px solid #db2777;">
+        <h4 style="color:#9d174d;">📉 Điểm thấp nhất</h4>
+        <h1 style="color:#831843;">{sv_min['Tong_ket']:.2f}</h1>
+    </div>
+    """, unsafe_allow_html=True)
+
+with col4:
+    st.markdown(f"""
+    <div style="background:linear-gradient(135deg,#ffedd5,#fdba74);
+    padding:22px;border-radius:15px;text-align:center;
+    border-bottom:5px solid #ea580c;">
+        <h4 style="color:#9a3412;">🎓 Sinh viên đạt</h4>
+        <h1 style="color:#7c2d12;">{so_sv_dat}/10</h1>
+    </div>
+    """, unsafe_allow_html=True)
+
+st.write("🏅 Sinh viên có điểm cao nhất:", sv_max["Ho_ten"])
+st.write("📌 Sinh viên có điểm thấp nhất:", sv_min["Ho_ten"])
 # 9. Bieu do
 st.subheader("4. BIỂU ĐỒ ĐIỂM TỔNG KẾT")
 
