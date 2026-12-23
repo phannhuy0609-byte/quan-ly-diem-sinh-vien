@@ -143,7 +143,8 @@ diem_min = df["Tong_ket"].min()
 sv_min = df[df["Tong_ket"] == diem_min]
 
 so_sv_dat = (df["Tong_ket"] >= 5).sum()
-
+st.write("🏅 Sinh viên có điểm cao nhất:", sv_max["Ho_ten"])
+st.write("📌 Sinh viên có điểm thấp nhất:", ", ".join(sv_min["Ho_ten"].tolist()))
 # 8. Chon sinh vien
 st.subheader("3. TRA CỨU ĐIỂM SINH VIÊN")
 
