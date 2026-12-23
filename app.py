@@ -9,6 +9,46 @@ st.set_page_config(
     page_icon="📚",
     layout="wide"
 )
+st.markdown("""
+<style>
+.stApp {
+    background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+}
+
+h1 {
+    color: #1e3a8a !important;
+    font-weight: 800 !important;
+}
+
+h2, h3 {
+    color: #3730a3 !important;
+}
+
+div[data-testid="stMetric"] {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid #dbeafe;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+div[data-testid="stDataFrame"] {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.stButton button {
+    background: #4f46e5;
+    color: white;
+    border-radius: 10px;
+    border: none;
+}
+
+hr {
+    border-color: #c7d2fe;
+}
+</style>
+""", unsafe_allow_html=True)
 
 # 2. Tieu de
 st.title("QUẢN LÝ ĐIỂM SINH VIÊN")
