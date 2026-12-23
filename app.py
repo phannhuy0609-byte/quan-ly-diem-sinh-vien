@@ -24,14 +24,34 @@ h2, h3 {
     color: #3730a3 !important;
 }
 
-div[data-testid="stMetric"] {
-    background: white;
+/* Màu sắc cho 4 ô thống kê */
+div[data-testid="stHorizontalBlock"] > div:nth-child(1) [data-testid="stMetric"] {
+    background: #dbeafe;
+    border: 1px solid #60a5fa;
     padding: 20px;
     border-radius: 15px;
-    border: 1px solid #dbeafe;
-    box-shadow: 0 3px 12px #00000010;
 }
 
+div[data-testid="stHorizontalBlock"] > div:nth-child(2) [data-testid="stMetric"] {
+    background: #dcfce7;
+    border: 1px solid #4ade80;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+div[data-testid="stHorizontalBlock"] > div:nth-child(3) [data-testid="stMetric"] {
+    background: #fee2e2;
+    border: 1px solid #f87171;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+div[data-testid="stHorizontalBlock"] > div:nth-child(4) [data-testid="stMetric"] {
+    background: #fef3c7;
+    border: 1px solid #fbbf24;
+    padding: 20px;
+    border-radius: 15px;
+}
 div[data-testid="stDataFrame"] {
     border-radius: 12px;
     overflow: hidden;
