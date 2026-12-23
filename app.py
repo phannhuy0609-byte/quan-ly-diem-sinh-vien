@@ -76,10 +76,18 @@ st.write("Ứng dụng quản lý điểm của 10 sinh viên.")
 
 # 3. Tao du lieu
 data = {
-    "Ho_ten": [
-        "An", "Binh", "Chi", "Dung", "Ha",
-        "Lan", "Minh", "Nam", "Phuc", "Trang"
-    ],
+   "Ho_ten": [
+    "Nguyễn Văn An",
+    "Trần Thị Bình",
+    "Nguyễn Phương Chi",
+    "Lê Minh Dũng",
+    "Phạm Thu Hà",
+    "Hoàng Thị Lan",
+    "Đỗ Quang Minh",
+    "Vũ Hải Nam",
+    "Bùi Hoàng Phúc",
+    "Đặng Thùy Trang"
+],
     "Chuyen_can": [8, 9, 7, 9, 8, 7, 9, 8, 8, 10],
     "Giua_ky": [7, 8, 6, 9, 7, 6, 8, 7, 8, 9],
     "Cuoi_ky": [8, 9, 7, 9, 8, 7, 9, 8, 8, 10]
@@ -153,12 +161,18 @@ ten_sv = st.selectbox(
 
 sv = df.loc[df["Ho_ten"] == ten_sv].iloc[0]
 
-st.write("Họ tên:", sv["Ho_ten"])
-st.write("Điểm chuyên cần:", sv["Chuyen_can"])
-st.write("Điểm giữa kỳ:", sv["Giua_ky"])
-st.write("Điểm cuối kỳ:", sv["Cuoi_ky"])
-st.write("Điểm tổng kết:", f"{sv['Tong_ket']:.2f}")
-st.write("Xếp loại:", sv["Xep_loai"])
+st.markdown(f"### Thông tin: {sv['Ho_ten']}")
+
+c1, c2, c3 = st.columns(3)
+
+c1.metric("Chuyên cần", f"{sv['Chuyen_can']:.1f}")
+c2.metric("Giữa kỳ", f"{sv['Giua_ky']:.1f}")
+c3.metric("Cuối kỳ", f"{sv['Cuoi_ky']:.1f}")
+
+c4, c5 = st.columns(2)
+
+c4.metric("Điểm tổng kết", f"{sv['Tong_ket']:.2f}")
+c5.metric("Xếp loại", sv["Xep_loai"])
 col1, col2, col3, col4 = st.columns(4)
 
 with col1:
@@ -206,13 +220,25 @@ st.write("📌 Sinh viên có điểm thấp nhất:", sv_min["Ho_ten"])
 # 9. Bieu do
 st.subheader("4. BIỂU ĐỒ ĐIỂM TỔNG KẾT")
 
-fig, ax = plt.subplots(figsize=(10, 5))
+fig, ax = plt.subplots(figsize=(12, 6))
 
-ax.barh(df["Ho_ten"], df["Tong_ket"])
-ax.set_title("DIEM TONG KET CUA 10 SINH VIEN")
-ax.set_xlabel("Diem tong ket")
-ax.set_ylabel("Ho ten sinh vien")
-ax.set_xlim(0, 10)
+bars = ax.bar(
+    df["Ho_ten"],
+    df["Tong_ket"],
+    color="#4f46e5",
+    edgecolor="#3730a3"
+)
+
+ax.set_title("ĐIỂM TỔNG KẾT CỦA 10 SINH VIÊN")
+ax.set_xlabel("Họ tên sinh viên")
+ax.set_ylabel("Điểm tổng kết")
+ax.set_ylim(0, 10)
+
+ax.bar_label(bars, fmt="%.2f", padding=4)
+
+plt.xticks(rotation=35, ha="right")
+ax.grid(axis="y", linestyle="--", alpha=0.3)
+ax.set_axisbelow(True)
 
 fig.tight_layout()
 st.pyplot(fig)
@@ -222,3 +248,4 @@ plt.close(fig)
 st.divider()
 st.caption("Người tạo ứng dụng:Phan Thị Như Ý")
 st.caption("MSSV: 042308112288")
+st.caption("Lớp: AI79")
